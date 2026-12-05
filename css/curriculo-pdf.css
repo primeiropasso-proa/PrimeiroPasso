@@ -1,8 +1,5 @@
 /* =====================================================
-   CURRÍCULO EM PDF (usado só pelo botão "Compartilhar")
-   Cópia das regras de impressão (@media print do style.css)
-   aplicadas na tela, dentro de um iframe invisível de 1280px.
-   Se mudar o layout de impressão no style.css, mude aqui também.
+   CURRÍCULO EM PDF
    ===================================================== */
 
 body.pagina-curriculo,
