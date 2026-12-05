@@ -4,11 +4,7 @@
    ===================================================== */
 
 
-/* ========== BUSCA DO CABEÇALHO ==========
-   O campo de busca começa escondido (CSS: display none).
-   Ao clicar na lupa, adicionamos a classe "busca-aberta"
-   na div .acoes, e o CSS mostra o campo.
-   ======================================== */
+/* ========== BUSCA DO CABEÇALHO ========== */
 
 const botaoLupa = document.querySelector(".btn-lupa");
 const acoes = document.querySelector(".acoes");
@@ -66,12 +62,7 @@ if (botaoLupa && acoes && campoBusca) {
 }
 
 
-/* ========== BOTÃO VOLTAR AO TOPO ==========
-   1. O botão começa escondido (CSS).
-   2. A cada rolagem, olhamos onde está a seção Destaques.
-      Se o topo dela já chegou na metade da tela, mostramos o botão.
-   3. Ao clicar, a página rola suavemente até o topo.
-   ========================================== */
+/* ========== BOTÃO VOLTAR AO TOPO ========== */
 
 const botaoTopo = document.querySelector(".btn-topo");
 const secaoDestaques = document.querySelector(".destaques");
@@ -94,7 +85,6 @@ if (botaoTopo && secaoDestaques) {
 
     // roda sempre que a página rolar...
     window.addEventListener("scroll", atualizarBotaoTopo);
-    // ...e uma vez ao carregar (caso a página abra já rolada)
     atualizarBotaoTopo();
 
     botaoTopo.addEventListener("click", function () {
@@ -103,14 +93,9 @@ if (botaoTopo && secaoDestaques) {
 }
 
 
-/* ========== ESCALA PARA NOTEBOOK E TABLET ==========
-   Entre 768px e 1279px a página é reduzida proporcionalmente
-   (o CSS usa a variável --escala no zoom do body).
-   Ex.: tela de 1024px -> escala 1024 / 1280 = 0.8
-   ==================================================== */
+/* ========== ESCALA PARA NOTEBOOK E TABLET ========= */
 
 function atualizarEscala() {
-    // clientWidth = largura útil da tela, sem a barra de rolagem
     const largura = document.documentElement.clientWidth;
     let escala = 1;
 
@@ -125,10 +110,7 @@ atualizarEscala();
 window.addEventListener("resize", atualizarEscala);
 
 
-/* ========== MENU DO CELULAR (hambúrguer) ==========
-   Mesma ideia da busca: o JS só coloca/tira a classe
-   "menu-aberto" no header, e o CSS mostra ou esconde o menu.
-   ================================================== */
+/* ========== MENU DO CELULAR  ========= */
 
 const botaoMenu = document.querySelector(".btn-menu");
 const cabecalho = document.querySelector("header");
@@ -145,14 +127,7 @@ if (botaoMenu && cabecalho) {
 }
 
 
-/* ========== FILTRO DE CURSOS ==========
-   Cada botão tem data-filtro="tecnologia" (por exemplo)
-   e cada card tem data-categoria="tecnologia".
-   Ao clicar num botão:
-   1. ele vira o botão ativo (amarelo);
-   2. os cards de outra categoria são escondidos;
-   3. se nenhum card sobrar, aparece uma mensagem.
-   ====================================== */
+/* ========== FILTRO DE CURSOS ========== */
 
 const botoesFiltro = document.querySelectorAll(".btn-filtro");
 const cardsCursos = document.querySelectorAll(".card-curso");
@@ -199,13 +174,7 @@ if (botoesFiltro.length > 0 && cardsCursos.length > 0) {
     });
 }
 
-/* ========== ATALHO PARA A PESQUISA DE VAGAS ==========
-   Os botões "Buscar Vagas" (topo) e "Buscar vagas" (banner)
-   rolam até o formulário. Aqui só colocamos o cursor no
-   campo "cargo", para a pessoa já sair digitando.
-   preventScroll: true = o foco não dá um pulo seco,
-   deixa a rolagem suave trabalhar.
-   ===================================================== */
+/* ========== ATALHO PARA A PESQUISA DE VAGAS ======== */
 
 const campoCargo = document.getElementById("cargo");
 const atalhosPesquisa = document.querySelectorAll('a[href="#pesquisar-vagas"]');
@@ -223,21 +192,7 @@ if (campoCargo) {
     });
 }
 
-/* ========== POP-UP DE AVISO (reutilizável) ==========
-   Um único pop-up (.modal-aviso) por página, usado pelo
-   Fale conosco, Cadastro e Login. Cada página só chama:
-
-     abrirModalAviso({
-         etiqueta: "...", titulo: "...", texto: "...",
-         textoBotao: "...",         // opcional
-         aoFechar: function () {},   // opcional: o que fazer depois
-         linkSecundario: { texto: "...", href: "..." },  // opcional: 2º botão ao lado
-         itens: [{ texto: "...", ok: true }],            // opcional: lista abaixo do texto
-         detalhe: "...", nota: "..."                     // opcional: linha em negrito e observação pequena
-     });                                                 // (ok: true = ✓, false = ✗, ausente = ponto)
-
-   Fecha pelo botão, pela tecla Esc ou clicando no fundo.
-   ===================================================== */
+/* ========== POP-UP DE AVISO =========== */
 
 const modalAviso = document.querySelector(".modal-aviso");
 let elementoQueAbriuModal = null;
@@ -250,13 +205,11 @@ function abrirModalAviso(opcoes) {
 
     modalAviso.querySelector(".modal-aviso-etiqueta").textContent = opcoes.etiqueta;
     modalAviso.querySelector("h2").textContent = opcoes.titulo;
-    // textContent: o texto nunca é interpretado como HTML (seguro com dados digitados)
     modalAviso.querySelector(".modal-aviso-texto").textContent = opcoes.texto;
 
     const botao = modalAviso.querySelector(".btn-fechar-modal");
     botao.textContent = opcoes.textoBotao || "Voltar ao formulário";
 
-    // Linhas opcionais (ex.: "Duração: 40h • Iniciante" e a observação da prévia do curso)
     [["detalhe", "modal-aviso-detalhe"], ["nota", "modal-aviso-nota"]].forEach(function (par) {
         let linha = modalAviso.querySelector("." + par[1]);
         if (opcoes[par[0]] && !linha) {
@@ -270,7 +223,6 @@ function abrirModalAviso(opcoes) {
         }
     });
 
-    // Lista opcional (ex.: requisitos da vaga). Criada uma vez, reaproveitada depois.
     let lista = modalAviso.querySelector(".modal-aviso-lista");
     if (opcoes.itens && !lista) {
         lista = document.createElement("ul");
@@ -294,7 +246,6 @@ function abrirModalAviso(opcoes) {
         });
     }
 
-    // 2º botão (link): criado só na primeira vez que alguma página pedir
     let secundario = modalAviso.querySelector(".btn-secundario-modal");
     if (opcoes.linkSecundario && !secundario) {
         const linha = document.createElement("div");
@@ -324,7 +275,6 @@ function abrirModalAviso(opcoes) {
 function fecharModalAviso() {
     modalAviso.hidden = true;
 
-    // devolve o foco para quem abriu (acessibilidade de teclado)
     if (elementoQueAbriuModal) {
         elementoQueAbriuModal.focus();
     }
@@ -346,7 +296,6 @@ if (modalAviso) {
     });
 
     modalAviso.addEventListener("click", function (evento) {
-        // só fecha se o clique foi no fundo escuro, não dentro da caixa
         if (evento.target === modalAviso) {
             fecharModalAviso();
         }
@@ -354,19 +303,7 @@ if (modalAviso) {
 }
 
 
-/* ========== LISTAS DE SELEÇÃO PERSONALIZADAS ==========
-   A lista nativa do <select> é desenhada pelo navegador/sistema:
-   ela pode abrir para cima e não aceita estilo. Aqui cada <select>
-   ganha um botão + uma lista (role="listbox") que sempre abrem
-   para baixo, com o visual do site.
-
-   O <select> original continua na página (escondido): é ele que o
-   formulário envia, valida (required) e salva. O componente só
-   espelha o valor dele.
-
-   Teclado: ↓ ↑ Home End para andar, Enter/Espaço para escolher,
-   Esc para fechar, letras para pular ("I" vai para "Inglês").
-   ====================================================== */
+/* ========== LISTAS DE SELEÇÃO PERSONALIZADAS ========= */
 
 let contadorListas = 0;
 
@@ -377,7 +314,6 @@ function melhorarSelect(select) {
     select.dataset.personalizado = "sim";
     contadorListas++;
 
-    // reaproveita o invólucro quando o select veio de um grupo clonado
     let caixa = select.parentElement;
     if (!caixa.classList.contains("lista-personalizada")) {
         caixa = document.createElement("div");
@@ -405,24 +341,23 @@ function melhorarSelect(select) {
     lista.setAttribute("role", "listbox");
     lista.hidden = true;
 
-    // nome acessível: o <label> do select + o valor escolhido
     const rotulo = select.id ? document.querySelector('label[for="' + select.id + '"]') : null;
     if (rotulo) {
         rotulo.id = rotulo.id || base + "-rotulo";
         botao.setAttribute("aria-labelledby", rotulo.id + " " + botao.id);
         lista.setAttribute("aria-labelledby", rotulo.id);
         rotulo.addEventListener("click", function (evento) {
-            evento.preventDefault();       // o clique no texto vai para o botão, não para o select escondido
+            evento.preventDefault();       
             botao.focus();
         });
     }
 
-    select.tabIndex = -1;                  // Tab passa pelo botão, não pelo select escondido
+    select.tabIndex = -1;                  
     select.setAttribute("aria-hidden", "true");
     caixa.appendChild(botao);
     caixa.appendChild(lista);
 
-    let ativa = -1;                         // opção realçada (teclado/mouse)
+    let ativa = -1;                         
 
     function opcoes() {
         return Array.from(lista.children);
@@ -484,7 +419,6 @@ function melhorarSelect(select) {
     function escolher(indice) {
         if (indice !== select.selectedIndex) {
             select.selectedIndex = indice;
-            // avisa o resto do código (filtros, salvamento) como se fosse o select nativo
             select.dispatchEvent(new Event("input", { bubbles: true }));
             select.dispatchEvent(new Event("change", { bubbles: true }));
         }
@@ -533,7 +467,7 @@ function melhorarSelect(select) {
             case "Escape":
                 if (aberta) {
                     evento.preventDefault();
-                    evento.stopPropagation();   // não fecha o pop-up onde a lista estiver
+                    evento.stopPropagation();  
                     fechar();
                 }
                 return;
@@ -542,7 +476,6 @@ function melhorarSelect(select) {
                 return;
         }
 
-        // letra: vai para a próxima opção que começa com ela
         if (evento.key.length === 1 && /\S/.test(evento.key)) {
             const letra = normalizarTexto(evento.key);
             const itens = opcoes();
@@ -560,7 +493,6 @@ function melhorarSelect(select) {
         }
     });
 
-    // mousedown + preventDefault: o foco fica no botão enquanto escolhe
     lista.addEventListener("mousedown", function (evento) {
         evento.preventDefault();
     });
@@ -581,12 +513,11 @@ function melhorarSelect(select) {
 
     botao.addEventListener("blur", fechar);
 
-    // o código da página mudou o select (ex.: restaurar dados, limpar busca)
     select.addEventListener("change", atualizarBotao);
     select.atualizarLista = atualizarBotao;
     if (select.form) {
         select.form.addEventListener("reset", function () {
-            setTimeout(atualizarBotao);      // depois que o navegador limpar os campos
+            setTimeout(atualizarBotao);   
         });
     }
 
@@ -609,18 +540,7 @@ function atualizarListasPersonalizadas(raiz) {
 document.querySelectorAll("select").forEach(melhorarSelect);
 
 
-/* ========== FORMULÁRIO DO FALE CONOSCO (EmailJS) ==========
-   Fluxo ao clicar em "Enviar mensagem":
-   1. O navegador valida os campos (required, type="email").
-      O evento "submit" só acontece se tudo estiver válido.
-   2. preventDefault() impede o recarregamento da página.
-   3. Sem EmailJS configurado (config-email.js vazio):
-      mostra o pop-up de demonstração do protótipo.
-   4. Configurado: envia pelo EmailJS. O EmailJS manda o
-      chamado para a equipe e, pelo modelo ligado a ele,
-      o e-mail de confirmação para quem escreveu.
-   5. Mostra o pop-up de sucesso ou de erro.
-   ========================================================= */
+/* ========== FORMULÁRIO DO FALE CONOSCO (EmailJS) =========== */
 
 const formContato = document.querySelector(".formulario-contato form");
 
@@ -640,8 +560,6 @@ if (formContato && modalAviso) {
             && CONFIG_EMAIL.templateId !== "";
     }
 
-    // Protocolo no formato PP-AAAAMMDD-XXXX (ex.: PP-20261203-K7Q2)
-    // XXXX: 4 caracteres aleatórios, sem letras que confundem (O/0, I/1)
     function gerarProtocolo() {
         const agora = new Date();
         const data = agora.getFullYear()
@@ -707,8 +625,6 @@ if (formContato && modalAviso) {
         botaoEnviar.disabled = true;
         botaoEnviar.textContent = "Enviando...";
 
-        // sendForm usa o "name" de cada campo como variável do modelo:
-        // {{nome}}, {{email}}, {{assunto}}, {{mensagem}}, {{protocolo}}, {{data_envio}}
         emailjs.sendForm(
             CONFIG_EMAIL.serviceId,
             CONFIG_EMAIL.templateId,
@@ -725,7 +641,6 @@ if (formContato && modalAviso) {
                 });
             })
             .catch(function (erro) {
-                // Mostra o detalhe no console (F12) para investigar
                 console.error("Erro no EmailJS:", erro);
                 abrirModalAviso({
                     etiqueta: "Algo deu errado",
@@ -738,33 +653,17 @@ if (formContato && modalAviso) {
 }
 
 
-/* ========== CONTAS (localStorage) ==========
-   Projeto acadêmico sem servidor: as contas ficam salvas
-   no próprio navegador (localStorage). Consequências:
-   - a conta só existe neste navegador, neste computador;
-   - limpar os dados do navegador apaga as contas.
-
-   Duas listas separadas:
-   - localStorage["pp_usuarios"]: jovens
-   - localStorage["pp_empresas"]: empresas
-
-   Segurança: a senha NUNCA é salva como foi digitada.
-   Guardamos um "hash" (impressão digital da senha) feito
-   com PBKDF2 + um "sal" aleatório por conta. No login,
-   fazemos o hash da senha digitada e comparamos os hashes.
-   ============================================ */
+/* ========== CONTAS (localStorage) ========== */
 
 const CHAVE_USUARIOS = "pp_usuarios";
 const CHAVE_EMPRESAS = "pp_empresas";
 const CHAVE_SESSAO = "pp_sessao";
 const CHAVE_EMAIL_LOGIN = "pp_email_login";     // preenche o login depois do cadastro
 
-// chave = qual lista ler (CHAVE_USUARIOS ou CHAVE_EMPRESAS)
 function lerContas(chave) {
     try {
         return JSON.parse(localStorage.getItem(chave)) || [];
     } catch (erro) {
-        // dado corrompido ou localStorage bloqueado: começa do zero
         console.error("Não foi possível ler as contas:", erro);
         return [];
     }
@@ -780,17 +679,15 @@ function buscarContaPorEmail(chave, email) {
     });
 }
 
-// Sessão: quem está logado (nunca guardamos a senha aqui)
 function iniciarSessao(tipo, conta) {
     localStorage.setItem(CHAVE_SESSAO, JSON.stringify({
-        tipo: tipo,                         // "usuario" ou "empresa"
+        tipo: tipo,                       
         nome: conta.nome,
         email: conta.email,
         entrouEm: new Date().toISOString()
     }));
 }
 
-// Bytes -> texto hexadecimal (ex.: [255, 1] -> "ff01")
 function paraHex(bytes) {
     return Array.from(new Uint8Array(bytes))
         .map(function (byte) { return byte.toString(16).padStart(2, "0"); })
@@ -801,8 +698,6 @@ function gerarSal() {
     return paraHex(crypto.getRandomValues(new Uint8Array(16)));
 }
 
-// PBKDF2: repete o hash 100 mil vezes, o que torna lento
-// tentar adivinhar senhas por força bruta
 async function gerarHashSenha(senha, sal) {
     const codificador = new TextEncoder();
 
@@ -819,7 +714,6 @@ async function gerarHashSenha(senha, sal) {
     return paraHex(bits);
 }
 
-// crypto.subtle só existe em "contexto seguro" (https, localhost, Live Server)
 function criptografiaDisponivel() {
     return window.crypto && window.crypto.subtle;
 }
@@ -833,12 +727,7 @@ function avisoSemCriptografia() {
 }
 
 
-/* ========== "REPITA SUA SENHA" (reutilizável) ==========
-   setCustomValidity: se tiver texto, o navegador considera o
-   campo inválido e BLOQUEIA o envio do formulário (igual ao
-   "required"). Devolve a função de conferir, para ser chamada
-   de novo depois de limpar o formulário.
-   ====================================================== */
+/* ========== "REPITA SUA SENHA" ========== */
 
 function ligarConfirmacaoSenha(campoSenha, campoConfirmar, mensagemErro) {
 
@@ -861,21 +750,7 @@ function ligarConfirmacaoSenha(campoSenha, campoConfirmar, mensagemErro) {
 }
 
 
-/* ========== ENTRAR COM O GOOGLE ==========
-   Usa o "Google Identity Services" (script do Google carregado
-   na página) no modelo de token:
-   1. initTokenClient prepara a janela de login do Google;
-   2. requestAccessToken abre a janela (precisa de um clique);
-   3. o Google devolve um token de acesso;
-   4. com o token, pedimos nome e e-mail em /userinfo.
-
-   Sem o Client ID em config-google.js, mostra o aviso de
-   demonstração do protótipo.
-
-   Limite (sem servidor): o site confia no que o Google
-   devolveu ao navegador. Num sistema real, um back-end
-   conferiria o token antes de criar a conta.
-   ========================================= */
+/* ========== ENTRAR COM O GOOGLE ============= */
 
 function googleConfigurado() {
     return typeof CONFIG_GOOGLE !== "undefined" && CONFIG_GOOGLE.clientId !== "";
@@ -1097,13 +972,7 @@ if (formCadastro && modalAviso) {
 }
 
 
-/* ========== LOGIN (usuário e empresa) ==========
-   A mesma função serve para os dois logins; muda só a
-   lista de contas e para onde ir depois de entrar.
-   =============================================== */
-
-// Se a pessoa tentou abrir uma página interna sem login, o protecao.js
-// guardou qual era (pp_destino). Depois de entrar, ela volta para lá.
+/* ========== LOGIN (usuário e empresa) ========= */
 function destinoDepoisDoLogin(tipo, destinoPadrao) {
     let pedido = null;
     try {
@@ -1152,8 +1021,6 @@ function configurarLogin(form, chaveContas, tipo, destino) {
             return;
         }
 
-        // Mesma mensagem para "e-mail não existe" e "senha errada":
-        // assim ninguém descobre quais e-mails têm conta
         let senhaCorreta = false;
         if (conta) {
             const hashDigitado = await gerarHashSenha(campoSenha.value, conta.sal);
@@ -1183,7 +1050,6 @@ function configurarLogin(form, chaveContas, tipo, destino) {
     });
 
     // Botão do olho: mostra/esconde a senha e troca o ícone
-    // (os caminhos dos 2 ícones ficam nos atributos data-* do botão)
     const botaoOlho = form.querySelector(".btn-olho");
     if (botaoOlho) {
         const iconeOlho = botaoOlho.querySelector("img");
@@ -1238,13 +1104,7 @@ if (formLoginEmpresa && modalAviso) {
 }
 
 
-/* ========== CADASTRO DE EMPRESA ==========
-   1. Máscara do CNPJ: enquanto a pessoa digita só números,
-      o campo vai ganhando os pontos, a barra e o traço.
-      O atributo "pattern" do HTML confere o formato final.
-   2. "Repita sua senha", igual ao cadastro de usuário.
-   3. Salva em localStorage["pp_empresas"] e vai para o login.
-   ========================================= */
+/* ========== CADASTRO DE EMPRESA ========= */
 
 const formCadastroEmpresa = document.querySelector(".formulario-cadastro-empresa form");
 
@@ -1253,9 +1113,8 @@ if (formCadastroEmpresa && modalAviso) {
     const campoCnpj = formCadastroEmpresa.querySelector("#cnpj");
     const botaoCadastrarEmpresa = formCadastroEmpresa.querySelector(".btn-cadastrar-empresa-form");
 
-    // "12345678000190" -> "12.345.678/0001-90"
     function formatarCnpj(valor) {
-        const numeros = valor.replace(/\D/g, "").slice(0, 14);   // \D = tudo que não é número
+        const numeros = valor.replace(/\D/g, "").slice(0, 14);   
 
         return numeros
             .replace(/^(\d{2})(\d)/, "$1.$2")
@@ -1350,11 +1209,7 @@ if (formCadastroEmpresa && modalAviso) {
 }
 
 
-/* ========== DADOS DE QUEM ESTÁ LOGADO ==========
-   Elementos com data-sessao="nome" ou data-sessao="email"
-   recebem os dados da sessão (salva no login).
-   Sem ninguém logado, fica o texto de exemplo do HTML.
-   =============================================== */
+/* ========== DADOS DE QUEM ESTÁ LOGADO ============ */
 
 function lerSessao() {
     try {
@@ -1376,7 +1231,6 @@ if (sessaoAtual) {
 }
 
 
-// Fale conosco interno: já preenche nome e e-mail de quem está logado
 const ehContatoInterno = document.body.classList.contains("pagina-contato") && document.querySelector(".cabecalho-interno");
 
 if (sessaoAtual && ehContatoInterno) {
@@ -1391,11 +1245,7 @@ if (sessaoAtual && ehContatoInterno) {
 }
 
 
-/* ========== CURSOS: "Acessar curso" e "Explorar todos" ==========
-   "Acessar curso" abre a prévia do Figma (655:1707) com os dados
-   do próprio card: título, descrição, horas e nível.
-   ================================================================= */
-
+/* ========== CURSOS: "Acessar curso" e "Explorar todos" =========*/
 const gradeCursos = document.querySelector(".pagina-cursos .cards-cursos");
 
 if (gradeCursos && modalAviso) {
@@ -1404,8 +1254,7 @@ if (gradeCursos && modalAviso) {
         if (!botao) {
             return;
         }
-        // Página pública (sem login): o curso é só para quem tem conta.
-        // Guarda o destino para, depois do login, abrir os cursos da área logada.
+   
         if (!document.querySelector(".cabecalho-interno")) {
             try {
                 sessionStorage.setItem("pp_destino", "curso-interno.html");
@@ -1445,11 +1294,7 @@ if (gradeCursos && modalAviso) {
 }
 
 
-/* ========== MENU DA CONTA (avatar do cabeçalho interno) ==========
-   Clique no avatar: abre/fecha a lista (Meu perfil, Meu currículo, Sair).
-   Fecha com Esc, clicando fora ou ao sair do menu com o Tab.
-   "Sair" apaga a sessão e volta para a página inicial pública.
-   ================================================================= */
+/* ========== MENU DA CONTA (avatar do cabeçalho interno) ============== */
 
 const menuConta = document.querySelector(".menu-conta");
 
@@ -1493,13 +1338,7 @@ if (menuConta) {
 }
 
 
-/* ========== PORTAL DE VAGAS: busca e detalhes ==========
-   1. Busca: esconde os cards que não combinam com cargo,
-      cidade e área. Ignora maiúsculas e acentos
-      ("logistica" encontra "Logístico").
-   2. "Ver detalhes": abre o pop-up com os dados do card.
-   3. "Ver todas as vagas": limpa a busca e mostra tudo.
-   ======================================================== */
+/* ========== PORTAL DE VAGAS: busca e detalhes ============= */
 
 const formPortal = document.querySelector(".pesquisa-portal");
 const gradeVagas = document.querySelector(".cards-vagas-portal");
@@ -1508,7 +1347,7 @@ const gradeVagas = document.querySelector(".cards-vagas-portal");
 function normalizarTexto(texto) {
     return texto
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")     // remove os acentos separados pelo NFD
+        .replace(/[\u0300-\u036f]/g, "")     
         .toLowerCase()
         .trim();
 }
@@ -1531,7 +1370,7 @@ if (formPortal && gradeVagas) {
             const titulo = normalizarTexto(card.querySelector("h3").textContent);
             const cidadeCard = normalizarTexto(card.querySelector(".cidade-vaga").textContent);
             const areaCard = card.dataset.area;
-            // nome da área (ex.: "Logística") para quem digita a área no campo de cargo
+           
             const nomeArea = normalizarTexto(seletorArea.querySelector("option[value='" + areaCard + "']").textContent);
 
             const combinaCargo = cargo === "" || titulo.includes(cargo) || nomeArea.includes(cargo);
@@ -1568,18 +1407,10 @@ if (formPortal && gradeVagas) {
             filtrarVagas();
         });
     });
-
-    // O pop-up da vaga (detalhes -> candidatura -> confirmação)
-    // é ligado mais abaixo, em configurarModalVaga().
 }
 
 
-/* ========== DADOS POR CONTA: currículo e foto ==========
-   Tudo que é da pessoa fica separado pelo e-mail da conta:
-   - "pp_curriculo" = { "email@x.com": { ...dados do currículo } }
-   - "pp_fotos"     = { "email@x.com": "data:image/jpeg;base64,..." }
-   Assim, duas contas no mesmo navegador não veem os dados uma da outra.
-   ======================================================== */
+/* ========== DADOS POR CONTA: currículo e foto ========== */
 
 const CHAVE_CURRICULOS = "pp_curriculo";
 const CHAVE_FOTOS = "pp_fotos";
@@ -1605,8 +1436,6 @@ function gravarNaConta(chave, email, valor) {
 function lerCurriculoDaConta(email) {
     const mapa = lerMapaDaConta(CHAVE_CURRICULOS);
 
-    // Versão antiga (antes da etapa 4): um currículo só, sem e-mail.
-    // Na primeira leitura ele passa a ser da conta que está logada.
     if ("etapa" in mapa || "concluido" in mapa) {
         const antigo = mapa;
         delete antigo.foto;
@@ -1625,11 +1454,9 @@ function lerFotoDaConta(email) {
 }
 
 function salvarFotoDaConta(email, foto) {
-    gravarNaConta(CHAVE_FOTOS, email, foto);   // foto vazia = remove
+    gravarNaConta(CHAVE_FOTOS, email, foto);   
 }
 
-// Lê uma imagem escolhida pela pessoa, corta no centro (quadrado) e reduz
-// para 300x300 em JPEG: foto de celular tem vários MB e não caberia no localStorage.
 function prepararFoto(arquivo, aoTerminar) {
     if (!arquivo || !arquivo.type.startsWith("image/")) {
         return;
@@ -1671,13 +1498,7 @@ function aplicarFotoNoCabecalho() {
 aplicarFotoNoCabecalho();
 
 
-/* ========== CANDIDATURAS (salvas por conta) ==========
-   localStorage "pp_candidaturas" = { "email@x.com": [ candidatura, ... ] }
-   Cada candidatura: { vaga: "id-da-vaga", data: "2026-12-04T...",
-                       origem: "pdf" | "site", arquivo: { nome, tamanho } | null,
-                       status: "enviada" }
-   Separado por e-mail: duas contas no mesmo navegador não se misturam.
-   ===================================================== */
+/* ========== CANDIDATURAS (salvas por conta) ======== */
 
 const CHAVE_CANDIDATURAS = "pp_candidaturas";
 
@@ -1738,11 +1559,7 @@ function marcarCardsCandidatados() {
 }
 
 
-/* ========== POP-UP DA VAGA (portal) ==========
-   Tela 1 (detalhes): dados vindos de js/dados-vagas.js.
-   Tela 2 (candidatura): PDF arrastado/escolhido OU currículo do site.
-   Tela 3 (confirmação): salva a candidatura e marca o card.
-   ============================================= */
+/* ========== POP-UP DA VAGA (portal) ============= */
 
 function configurarModalVaga() {
     const modal = document.querySelector(".modal-vaga");
@@ -1774,10 +1591,10 @@ function configurarModalVaga() {
     const botaoCandidatar = modal.querySelector(".btn-candidatar");
     const avisoJaFoi = modal.querySelector(".aviso-ja-candidatou");
 
-    const TAMANHO_MAXIMO = 5 * 1024 * 1024;   // 5 MB
+    const TAMANHO_MAXIMO = 5 * 1024 * 1024;   
 
     let vagaAtual = null;
-    let arquivoPdf = null;          // { nome, tamanho } do PDF validado
+    let arquivoPdf = null;         
     let quemAbriu = null;
 
     function mostrarTela(nome) {
@@ -2025,14 +1842,7 @@ function configurarModalVaga() {
 configurarModalVaga();
 
 
-/* ========== PERFIL: foto, resumo e candidaturas reais ==========
-   - Lápis na foto: troca a foto da conta (mesma do cabeçalho e do currículo).
-   - Resumo: "Enviadas" conta as candidaturas reais; as outras etapas
-     dependeriam das empresas (sem back-end), então ficam em 0.
-   - Lista: um card por candidatura, das mais novas para as mais antigas.
-     Mostra até 4; o botão "Ver todas" mostra o resto.
-   - "Requisitos" e "Sua adequação" abrem o pop-up de aviso com listas.
-   =============================================================== */
+/* ========== PERFIL: foto, resumo e candidaturas reais ============== */
 
 const LIMITE_CANDIDATURAS_PERFIL = 4;
 const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -2237,20 +2047,7 @@ if (paginaPerfil && sessaoAtual && typeof VAGAS_PORTAL !== "undefined") {
 }
 
 
-/* ========== CURRÍCULO: etapas, salvamento e currículo pronto ==========
-   Página curriculo.html (body.pagina-curriculo).
-
-   Como funciona:
-   1. O formulário tem 7 etapas (<section data-etapa="1..7">).
-      Só uma aparece por vez; as outras ficam com "hidden".
-   2. "Próximo passo" valida SÓ os campos da etapa atual
-      (checkValidity) antes de avançar.
-   3. Tudo o que a pessoa digita é salvo no localStorage
-      (chave "pp_curriculo") a cada alteração. Se ela sair e
-      voltar, o formulário é preenchido de novo.
-   4. "Finalizar currículo" monta a tela "Currículo pronto"
-      com esses dados (sempre com textContent = seguro).
-   ===================================================================== */
+/* ========== CURRÍCULO ============ */
 
 const formCurriculo = document.querySelector(".form-curriculo");
 
@@ -2349,15 +2146,12 @@ if (formCurriculo) {
     function salvarCurriculo() {
         try {
             const dados = coletarDados();
-            delete dados.foto;          // a foto fica em "pp_fotos" (é a mesma do perfil)
+            delete dados.foto;          
             salvarCurriculoDaConta(emailConta, dados);
         } catch (erro) {
-            // ex.: armazenamento cheio (foto grande). O formulário continua funcionando.
             console.warn("Não foi possível salvar o currículo:", erro);
         }
     }
-
-    /* ----- Grupos repetíveis: "Adicionar outro curso / idioma" ----- */
 
     let contadorGrupos = 0;
 
@@ -2367,7 +2161,6 @@ if (formCurriculo) {
         const novo = modelo.cloneNode(true);
         contadorGrupos++;
 
-        // ids precisam ser únicos: cv-idioma -> cv-idioma-2 (e o label acompanha)
         novo.querySelectorAll(".campo-cv").forEach(function (campo) {
             const entrada = campo.querySelector("input, select");
             const rotulo = campo.querySelector("label");
@@ -2378,7 +2171,6 @@ if (formCurriculo) {
             rotulo.removeAttribute("id");
         });
 
-        // o clone copiou o botão/lista da lista personalizada: monta de novo para o select novo
         novo.querySelectorAll("select").forEach(function (select) {
             delete select.dataset.personalizado;
             melhorarSelect(select);
@@ -2439,7 +2231,6 @@ if (formCurriculo) {
         camposPeriodo[3].setCustomValidity(invertido ? "O fim precisa ser depois do início." : "");
     }
 
-    // "03" + "2024" -> "Mar/2024"
     function textoMesAno(mes, ano) {
         const nomes = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
         return mes && ano ? nomes[Number(mes) - 1] + "/" + ano : "";
@@ -2832,13 +2623,7 @@ if (formCurriculo) {
         window.print();
     });
 
-    /* ----- PDF de verdade para compartilhar -----
-       O botão "Baixar" usa a impressão do navegador. Para
-       compartilhar é preciso um ARQUIVO, então montamos o PDF:
-       a folha é copiada para um iframe invisível de 1280px
-       (layout de computador + regras de impressão do arquivo
-       curriculo-pdf.css) e a biblioteca html2pdf.js a fotografa
-       em A4. O PDF fica guardado até o currículo mudar. */
+    /* ----- PDF de verdade para compartilhar ----- */
 
     let pdfPronto = null;       // { chave, blob }
     let pdfGerando = null;      // Promise em andamento
@@ -2856,7 +2641,6 @@ if (formCurriculo) {
     }
 
     // abre a página auxiliar curriculo-pdf.html num iframe invisível de 1280px
-    // (layout de computador, mesmo no celular) e pede o PDF para ela
     function gerarPdfCurriculo() {
         const chave = chaveDaFolha();
         if (pdfPronto && pdfPronto.chave === chave) {
@@ -2909,7 +2693,6 @@ if (formCurriculo) {
     }
 
     // prepara o PDF em segundo plano assim que a tela "pronto" aparece:
-    // no clique ele já existe, e o celular aceita abrir o menu de compartilhar
     function prepararPdfEmSegundoPlano() {
         setTimeout(function () {
             if (!telaPronto.hidden) {
