@@ -1,15 +1,4 @@
 /* ========== DADOS DAS VAGAS (protótipo) ==========
-   Fonte única das 12 vagas do portal. O portal (pop-up de detalhes)
-   e o perfil (candidaturas) leem daqui.
-
-   ATENÇÃO: empresas, salários e textos são FICTÍCIOS, criados para a
-   demonstração do projeto. Revise antes de apresentar.
-
-   Cada vaga:
-   - id: igual ao data-vaga do card em portal-de-vagas.html
-   - habilidades: nomes iguais aos da etapa "Habilidades" do currículo
-     (usados para calcular "Sua adequação" no perfil)
-   - endereco: usado no link do Google Maps
    ================================================== */
 
 const VAGAS_PORTAL = [
