@@ -3,7 +3,6 @@
    O ícone azul de Libras (#acessibilidade) abre o tradutor
    VLibras. O script do governo é pesado (avatar 3D), então
    ele só é baixado no primeiro clique.
-   Documentação: https://vlibras.gov.br
    ===================================================== */
 
 (function () {
