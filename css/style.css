@@ -27,9 +27,6 @@
 
 /* =====================================================
    HERO - APRESENTAÇÃO PRINCIPAL
-   Medidas tiradas do Figma (frame "home", 1280px).
-   --inicio = onde começa a área de 1280px do Figma,
-   para o conteúdo ficar centralizado em telas maiores.
    ===================================================== */
 
 .hero {
@@ -154,11 +151,7 @@
     object-fit: cover;
 }
 
-/* Frase inclinada
-   No Figma cada linha é uma caixa separada, girada -15°, com posição
-   própria. Aqui cada <span> reproduz uma dessas caixas: assim a frase
-   fica igual ao Figma independente da altura de linha da fonte.
-   Posições = centro de cada caixa no Figma (y já sem os 79px do cabeçalho). */
+/* Frase inclinada */
 .hero-frase {
     position: absolute;
     top: 0;
@@ -190,7 +183,7 @@
     transform: translate(-50%, -50%) rotate(-15deg);
 }
 
-/*                 centro X       centro Y      largura no Figma */
+/*                        centro X       centro Y      largura  */
 .hero-frase .linha-1 { left: 1045.2px; top: 227.7px; width: 125.9px; }  /* Grandes */
 .hero-frase .linha-2 { left: 1064.5px; top: 268.4px; width: 165.9px; }  /* conquistas */
 .hero-frase .linha-3 { left: 1088.6px; top: 304.9px; width: 215.8px; }  /* começam com */
@@ -208,9 +201,7 @@
     height: auto;
 }
 
-/* Ícone de Libras: preso na borda direita da TELA.
-   position: fixed = fica no mesmo lugar da janela ao rolar a página.
-   top 325px e 1px da borda, como no Figma. */
+/* Ícone de Libras: preso na borda direita da TELA. */
 #acessibilidade {
     position: fixed;
     top: 325px;
@@ -224,7 +215,6 @@
 
 /* =====================================================
    DESTAQUES
-   Medidas tiradas do Figma (frame "home", 1280px).
    ===================================================== */
 
 .destaques {
@@ -235,8 +225,7 @@
     height: 627px;
     padding: 0;
 
-    /* Fundo do Figma (imagem "Fundo P1"). Se a imagem não existir,
-       o gradiente de baixo aparece no lugar. */
+    /* Fundo */
     background:
         url("../img/fotos/home/fundo-destaques.webp") center / cover no-repeat,
         radial-gradient(ellipse at center, #FCC82A 0%, #F4B42C 55%, #E99B2E 100%);
@@ -256,7 +245,7 @@
     line-height: 72px;
 }
 
-/* Organização dos cartões: 2 colunas de 449px */
+/* Organização dos cartões */
 
 .cards-destaques {
     position: absolute;
@@ -301,9 +290,7 @@
     box-shadow: 0 7px 15px rgba(3, 35, 66, 0.25);
 }
 
-/* Barrinha branca que cresce no hover.
-   Começa com largura 0 e, ao passar o mouse, cresce da esquerda
-   para a direita em cima do texto (alinhada com o título). */
+/* Barrinha branca que cresce no hover. */
 .card-destaque {
     position: relative;
 }
@@ -336,7 +323,7 @@
     }
 }
 
-/* Ícone (quadrado amarelo de 110px) */
+/* Ícone */
 
 .card-destaque img {
     grid-row: 1 / 3;
@@ -376,7 +363,6 @@
 
 /* =====================================================
    BENEFÍCIOS
-   Medidas tiradas do Figma (frame "home", 1280px).
    ===================================================== */
 
 .beneficios {
@@ -388,7 +374,6 @@
     min-height: 0;
     padding: 0;
 
-    /* Figma: branco com gradiente azul de 28% nas bordas */
     background:
         radial-gradient(ellipse at center, rgba(8, 89, 168, 0) 0%, rgba(8, 89, 168, 0.28) 100%),
         #FFFFFF;
@@ -435,7 +420,7 @@
     font-weight: 700;
 }
 
-/* Grade: 3 colunas de 377px */
+/* Grade: 3 colunas */
 
 .cards-beneficios {
     position: absolute;
@@ -479,7 +464,7 @@
     background-color: rgba(158, 207, 255, 0.85);
 }
 
-/* Ícone (círculo azul de 90px) */
+/* Ícone */
 
 .card-beneficio img {
     grid-row: 1 / 3;
@@ -561,7 +546,6 @@
 
 /* =====================================================
    PRIMEIRO PASSO — PÁGINA DE CURSOS
-   Identidade visual baseada no Figma
    ===================================================== */
 
 
@@ -1977,7 +1961,6 @@ footer .logo {
 
 /* =====================================================
    CADASTRO DE USUÁRIO - PRIMEIRO PASSO
-   Identidade visual baseada no protótipo do Figma
 ===================================================== */
 
 /* CONFIGURAÇÕES GERAIS */
@@ -2518,12 +2501,7 @@ footer nav a {
 
 
 /* =====================================================
-   CABEÇALHO (versão final, conforme Figma)
-   Fica no FIM do arquivo de propósito: o cabeçalho
-   aparece repetido em vários blocos acima, e no CSS a
-   última regra vence. Quando os blocos repetidos forem
-   removidos, esta seção pode subir para o topo.
-   Medidas: Figma, frame "home" (1280px).
+   CABEÇALHO
    ===================================================== */
 
 header {
@@ -2537,7 +2515,6 @@ header {
     height: 79px;
     padding: 0;
 
-    /* Figma: duas camadas pretas de 18% sobre o azul #032342 */
     background: linear-gradient(rgba(0, 0, 0, 0.33), rgba(0, 0, 0, 0.33)), #032342;
     border: none;
     box-shadow: none;
@@ -2615,18 +2592,14 @@ header nav a[aria-current="page"]::after {
 }
 
 
-/* ---------- Cabeçalho público (com lupa, Entrar e Cadastre-se) ----------
-   Aqui usamos flexbox: cada item fica ao lado do outro, com as
-   distâncias do Figma. Assim, quando a busca abre, o campo "empurra"
-   os outros itens, e o CSS anima essa mudança. */
+/* ---------- Cabeçalho público (com lupa, Entrar e Cadastre-se) ----------*/
 
 header:has(.acoes) {
     display: flex;
     align-items: center;
-    gap: 0;                     /* zera o gap que os blocos antigos colocavam */
+    gap: 0;                    
 
-    /* No Figma os itens ficam centrados em 37px (não em 39,5px, o meio
-       exato dos 79px). O padding-bottom sobe o centro da linha. */
+
     padding-bottom: 5px;
     padding-left: calc(var(--inicio) + 62px);
     padding-right: calc(var(--inicio) + 52px);
@@ -2642,13 +2615,12 @@ header:has(.acoes) nav {
 
 
 header:has(.acoes) nav {
-    margin-top: 5px;            /* Figma: texto do menu um pouco mais baixo */
-    margin-left: 49px;          /* Figma: menu começa em 232px */
+    margin-top: 5px;            
+    margin-left: 49px;          
     gap: 39px;
     transition: gap 0.35s ease, margin 0.35s ease;
 }
 
-/* Larguras de cada item no Figma (texto centralizado) */
 header:has(.acoes) nav a:nth-child(1) { width: 65px; }   /* Sobre */
 header:has(.acoes) nav a:nth-child(2) { width: 63px; }   /* Curso */
 header:has(.acoes) nav a:nth-child(3) { width: 70px; }   /* Vagas */
@@ -2720,7 +2692,7 @@ header .barra-busca {
 
     width: 81px;
     height: 38px;
-    margin-left: 30px;          /* Figma: 30px depois da lupa */
+    margin-left: 30px;          
     padding: 0;
 
     display: flex;
@@ -2750,7 +2722,7 @@ header .barra-busca {
 
     width: 145px;
     height: 38px;
-    margin-left: 34px;          /* Figma: 34px depois do Entrar */
+    margin-left: 34px;          
     padding: 0;
 
     display: flex;
@@ -2858,10 +2830,7 @@ header:not(:has(.acoes)) nav a:nth-child(5) img {
 
 
 /* =====================================================
-   RODAPÉ (versão final, conforme Figma)
-   Também fica no FIM do arquivo pelo mesmo motivo do
-   cabeçalho: o rodapé está repetido nos blocos acima.
-   Medidas: Figma, frame "home" (1280px), versão atualizada.
+   RODAPÉ 
    ===================================================== */
 
 footer {
@@ -2875,7 +2844,6 @@ footer {
     min-height: 0;
     padding: 0;
 
-    /* Figma: duas camadas pretas de 18% sobre o azul #032342 */
     background: linear-gradient(rgba(0, 0, 0, 0.33), rgba(0, 0, 0, 0.33)), #032342;
 }
 
@@ -2896,8 +2864,6 @@ footer .logo img {
     object-fit: contain;
 }
 
-/* Menu: no Figma os espaços entre os itens não são iguais,
-   então cada link tem a sua posição (centro do texto no Figma). */
 footer nav {
     position: absolute;
     top: 0;
@@ -2967,7 +2933,7 @@ footer nav .link-legal:nth-last-child(2) {
 
     display: flex;
     align-items: center;
-    gap: 30px;                  /* Figma: ícones em 1043, 1106 e 1163px */
+    gap: 30px;                 
 }
 
 .redes-sociais a {
@@ -3080,15 +3046,6 @@ html {
 
 /* =====================================================
    RESPONSIVIDADE
-   O Figma só tem a versão de 1280px. A estratégia é:
-
-   1) 1280px ou mais ........ layout exato do Figma.
-   2) 768px até 1279px ...... a página inteira é reduzida
-      proporcionalmente (zoom), como se a tela tivesse 1280px.
-      O JS calcula a escala (largura da tela ÷ 1280) e guarda
-      na variável --escala. Notebooks e tablets veem o Figma.
-   3) Menos de 768px ........ layout próprio de celular:
-      menu sanfona (hambúrguer) e seções em uma coluna.
    ===================================================== */
 
 /* ---------- 2) Notebook e tablet: zoom proporcional ---------- */
@@ -3542,18 +3499,13 @@ body {
 
 
 /* =====================================================
-   PÁGINA CURSOS (versão final, conforme Figma)
-   Tudo começa com .pagina-cursos (classe no <body> do
-   curso.html), então nada daqui afeta outras páginas.
-   Medidas: Figma, frame "previa dos cursos" (1280px).
-   Posições "top" já descontam os 79px do cabeçalho.
+   PÁGINA CURSOS
    ===================================================== */
 
 .pagina-cursos {
     background-color: #F3F3F3;
 }
 
-/* Cabeçalho desta página: no Figma o azul é 94% opaco sobre o cinza */
 .pagina-cursos header {
     background: linear-gradient(rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.18)), rgba(3, 35, 66, 0.94);
 }
@@ -3609,7 +3561,6 @@ body {
     line-height: 30px;
 }
 
-/* Capelo: começa um pouco atrás do cabeçalho, como no Figma */
 .pagina-cursos .hero-cursos > img {
     position: absolute;
     top: -12px;
@@ -3633,7 +3584,6 @@ body {
     background: none;
 }
 
-/* 6 botões do mesmo tamanho, ocupando a mesma faixa do Figma (44px a 1236px) */
 .pagina-cursos .filtros {
     width: 1192px;
 
@@ -3834,8 +3784,6 @@ body {
     line-height: 18px;
 }
 
-/* Quebras de linha do Figma: título do card 5 em 2 linhas,
-   descrição do card 3 mais estreita e cards 5 e 6 mais largas */
 .pagina-cursos .card-curso:nth-child(5) h2 { max-width: 207px; margin-top: 6px; line-height: 18px; }
 .pagina-cursos .card-curso:nth-child(5) > p:not(.detalhes) { margin-top: 2px; line-height: 15px; }
 .pagina-cursos .card-curso:nth-child(6) > p:not(.detalhes) { line-height: 16px; }
@@ -3844,13 +3792,10 @@ body {
 .pagina-cursos .card-curso:nth-child(5) .detalhes,
 .pagina-cursos .card-curso:nth-child(6) .detalhes { bottom: 29px; }
 .pagina-cursos .card-curso:nth-child(3) > p:not(.detalhes) { max-width: 181px; }
-
-/* Cards 5 e 6 têm a descrição mais larga no Figma */
 .pagina-cursos .card-curso:nth-child(5) > p:not(.detalhes) { max-width: 334px; }
 .pagina-cursos .card-curso:nth-child(6) > p:not(.detalhes) { max-width: 247px; }
 
-/* Cards 7, 8 e 9 (cursos novos): descrição mais larga para caber em 2 linhas
-   e não encostar na linha de horas/nível (mesmo espaço dos cards 1 a 4) */
+/* Cards 7, 8 e 9 */
 .pagina-cursos .card-curso:nth-child(7) > p:not(.detalhes),
 .pagina-cursos .card-curso:nth-child(8) > p:not(.detalhes),
 .pagina-cursos .card-curso:nth-child(9) > p:not(.detalhes) { max-width: 320px; line-height: 16px; }
@@ -3937,7 +3882,7 @@ body {
     border-radius: 28px;
 }
 
-/* Troféu com os raios e a linha (imagem única do Figma) */
+/* Troféu com os raios e a linha */
 .pagina-cursos .banner-curso > img {
     position: absolute;
     top: 17px;
@@ -4070,7 +4015,6 @@ body {
         margin: -12px 0 4px auto;
     }
 
-    /* A quebra de linha do Figma não faz sentido em tela estreita */
     .pagina-cursos .hero-cursos p br {
         display: none;
     }
@@ -4170,10 +4114,7 @@ body {
 
 
 /* =====================================================
-   PÁGINA VAGAS (versão final, conforme Figma)
-   Tudo começa com .pagina-vagas (classe no <body>).
-   Medidas: Figma, frame "previa das vagas" (1280px).
-   Posições "top" já descontam os 79px do cabeçalho.
+   PÁGINA VAGAS
    ===================================================== */
 
 .pagina-vagas main {
@@ -4182,7 +4123,6 @@ body {
     position: relative;
     height: 1824px;
 
-    /* Figma: branco com azul nas bordas (abaixo do hero) */
     background:
         radial-gradient(ellipse at 50% 60%, rgba(8, 89, 168, 0) 0%, rgba(8, 89, 168, 0.28) 100%),
         #FFFFFF;
@@ -4300,7 +4240,7 @@ body {
     object-fit: contain;
 }
 
-/* Pincelada amarela atrás do jovem (Figma: 624x624 em 524px) */
+/* Pincelada amarela atrás do jovem */
 .pagina-vagas .hero-vagas .vagas-fundo {
     position: absolute;
     top: 0;
@@ -4470,7 +4410,7 @@ body {
     height: 100%;
     padding: 0 70px 0 36px;
 
-    /* tira a seta padrão do navegador e usa a do Figma */
+    /* tira a seta padrão do navegador */
     appearance: none;
     -webkit-appearance: none;
 
@@ -5080,9 +5020,6 @@ body {
 
 /* =====================================================
    ROLAGEM SUAVE
-   Já existia "scroll-behavior: smooth" nos blocos antigos;
-   aqui fica a versão oficial, respeitando quem pediu ao
-   sistema para reduzir animações (acessibilidade).
    ===================================================== */
 
 html {
@@ -5096,12 +5033,7 @@ html {
 }
 
 /* =====================================================
-   PÁGINA PARA EMPRESAS (versão final, conforme Figma)
-   Tudo começa com .pagina-empresas (classe no <body>).
-   Medidas: Figma, frame "para empresas" (1280px).
-   Posições "top" já descontam os 79px do cabeçalho.
-   Classes novas (hero-empresas, vantagens...) para não
-   herdar nada das regras antigas desta página.
+   PÁGINA PARA EMPRESAS
    ===================================================== */
 
 .pagina-empresas main {
@@ -5109,10 +5041,6 @@ html {
 
     position: relative;
     height: 1639px;
-
-    /* Figma: degradê em losango (azul nas bordas, branco no centro).
-       CSS não tem esse tipo de degradê, então usamos a imagem
-       exportada do Figma, esticada na largura da tela. */
     background:
         url("../img/fotos/para-empresas/fundo-empresas.webp") no-repeat 0 588px / 100% 1130px,
         #FFFFFF;
@@ -5132,7 +5060,6 @@ html {
     overflow: hidden;
 }
 
-/* Foto já com o degradê azul do Figma aplicado na imagem */
 .pagina-empresas .hero-empresas-foto {
     position: absolute;
     inset: 0;
@@ -5267,7 +5194,7 @@ html {
     box-shadow: 0 10px 24px rgba(3, 35, 66, 0.18);
 }
 
-/* Ícones: posição e tamanho de cada um no Figma */
+/* Ícones: posição e tamanho */
 .pagina-empresas .card-vantagem img {
     position: absolute;
     max-width: none;
@@ -5294,13 +5221,13 @@ html {
     line-height: 36px;
 }
 
-/* Cards 2 e 3 têm caixa de texto mais estreita no Figma */
+/* Cards 2 e 3 */
 .pagina-empresas .card-vantagem:nth-child(2) h3,
 .pagina-empresas .card-vantagem:nth-child(3) h3 {
     width: 260px;
 }
 
-/* Card 4: no Figma a frase quebra em 3 linhas */
+/* Card 4 */
 .pagina-empresas .card-vantagem:nth-child(4) h3 {
     width: 310px;
 }
@@ -5733,10 +5660,7 @@ html {
 }
 
 /* =====================================================
-   PÁGINA FALE CONOSCO (versão final, conforme Figma)
-   Tudo começa com .pagina-contato (classe no <body>).
-   Medidas: Figma, frame "fale conosco" (1280px).
-   Posições "top" já descontam os 79px do cabeçalho.
+   PÁGINA FALE CONOSCO
    ===================================================== */
 
 .pagina-contato main {
@@ -5808,7 +5732,7 @@ html {
 
     display: flex;
     flex-direction: column;
-    gap: 26px;                  /* 90px de altura + 26 = 116 entre os itens */
+    gap: 26px;                 
 }
 
 .pagina-contato .canal {
@@ -5923,13 +5847,13 @@ html {
     line-height: 20px;
 }
 
-/* Campos em coluna, 20px entre eles (Figma) */
+/* Campos em coluna */
 .pagina-contato .formulario-contato form {
-    margin-top: 32px;           /* bloco do título tem 80px no Figma */
+    margin-top: 32px;           /* bloco do título */
 
     display: flex;
     flex-direction: column;
-    gap: 23px;                  /* Figma: 20px entre caixas de 74px; nossos campos têm 71px */
+    gap: 23px;                  
 }
 
 .pagina-contato .campo-contato {
@@ -5969,7 +5893,7 @@ html {
 .pagina-contato .campo-contato textarea {
     height: 162px;
     padding: 13px;
-    resize: none;               /* mantém o tamanho do Figma */
+    resize: none;               
 }
 
 .pagina-contato .campo-contato input::placeholder,
@@ -6235,7 +6159,7 @@ html {
     }
 }
 
-/* ----- Pop-up do envio (Figma: "Envio de mensagem — demonstração") ----- */
+/* ----- Pop-up do envio ----- */
 
 .modal-aviso {
     position: fixed;
@@ -6397,9 +6321,7 @@ html {
 }
 
 /* =====================================================
-   UTILITÁRIO: texto só para leitor de tela
-   Some da tela, mas continua sendo lido por leitores
-   de tela (ex.: <label> de campos que só mostram placeholder).
+   UTILITÁRIO
    ===================================================== */
 
 .somente-leitor {
@@ -6416,17 +6338,14 @@ html {
 
 
 /* =====================================================
-   PÁGINA CADASTRO DE USUÁRIO (versão final, conforme Figma)
-   Tudo começa com .pagina-cadastro (classe no <body>).
-   Medidas: Figma, frame "cadastro usuário" (1280px).
-   Posições "top" já descontam os 79px do cabeçalho.
+   PÁGINA CADASTRO DE USUÁRIO 
    ===================================================== */
 
 .pagina-cadastro main {
     --inicio: max(0px, calc(50% - 640px));
 
     position: relative;
-    height: 767px;              /* Figma 713px + 54px do campo "Repita sua senha" */
+    height: 767px;              
 
     background-color: #032342;
 }
@@ -6537,7 +6456,7 @@ html {
     left: calc(var(--inicio) + 713px);
 
     width: 543px;
-    height: 652px;              /* 598px do Figma + 54px do campo novo */
+    height: 652px;             
 
     background-color: #FFFFFF;
     border-radius: 35px;
@@ -6583,7 +6502,7 @@ html {
     letter-spacing: -0.14px;
 }
 
-/* O form ocupa a coluna de 350px; os filhos ficam em posições do Figma */
+/* form */
 .pagina-cadastro .formulario-cadastro form {
     position: absolute;
     top: 176px;
@@ -6604,14 +6523,14 @@ html {
 .pagina-cadastro .campo-cadastro:nth-of-type(1) { top: 0; }
 .pagina-cadastro .campo-cadastro:nth-of-type(2) { top: 54px; }
 .pagina-cadastro .campo-cadastro:nth-of-type(3) { top: 108px; }
-.pagina-cadastro .campo-cadastro:nth-of-type(4) { top: 162px; }   /* Repita sua senha (fora do Figma) */
+.pagina-cadastro .campo-cadastro:nth-of-type(4) { top: 162px; }   /* Repita sua senha */
 .pagina-cadastro .campo-cadastro:nth-of-type(5) { top: 216px; }
 
 .pagina-cadastro .campo-cadastro input {
     width: 100%;
     height: 100%;
     margin: 0;
-    padding: 0 12px 0 52px;     /* texto começa em 53px, como no Figma */
+    padding: 0 12px 0 52px;     
 
     background-color: transparent;
     color: #032342;
@@ -6690,7 +6609,6 @@ html {
     height: 16px;
     margin: 0;
 
-    /* caixa desenhada por nós (Figma: borda cinza-clara, cantos de 3px) */
     appearance: none;
     -webkit-appearance: none;
     background-color: #FFFFFF;
@@ -7027,10 +6945,7 @@ html {
 }
 
 /* =====================================================
-   PÁGINA CADASTRO DE EMPRESA (versão final, conforme Figma)
-   Tudo começa com .pagina-cadastro-empresa (classe no <body>).
-   Medidas: Figma, frame "Cadrasto empresas" (1280px).
-   Posições "top" já descontam os 79px do cabeçalho.
+   PÁGINA CADASTRO DE EMPRESA
    ===================================================== */
 
 .pagina-cadastro-empresa main {
@@ -7040,7 +6955,7 @@ html {
     height: 902px;
 
     background-color: #032342;
-    overflow: hidden;           /* a foto passa 3px da área no Figma */
+    overflow: hidden;           
 }
 
 .pagina-cadastro-empresa .hero-cadastro-empresa {
@@ -7061,7 +6976,7 @@ html {
     font-family: "Poppins", Arial, sans-serif;
     font-size: 48px;
     font-weight: 800;
-    line-height: 67px;          /* distância entre as 2 linhas no Figma */
+    line-height: 67px;          
 }
 
 .pagina-cadastro-empresa .hero-cadastro-empresa h1 span {
@@ -7105,8 +7020,6 @@ html {
     line-height: 25.5px;
 }
 
-/* Cada item no ponto exato do Figma: "top" é o topo do texto,
-   e o ícone desce alguns pixels (margin-top) como no protótipo */
 .pagina-cadastro-empresa .vantagens-empresa li:nth-child(1) { top: 326px; left: calc(var(--inicio) + 85px); gap: 12px; }
 .pagina-cadastro-empresa .vantagens-empresa li:nth-child(2) { top: 394px; left: calc(var(--inicio) + 85px); gap: 11px; }
 .pagina-cadastro-empresa .vantagens-empresa li:nth-child(3) { top: 461px; left: calc(var(--inicio) + 84px); gap: 14px; }
@@ -7142,7 +7055,7 @@ html {
     z-index: 3;
 
     width: 516px;
-    min-height: 812px;          /* Figma: 812px; cresce com o campo "Repita sua senha" */
+    min-height: 812px;          
     padding: 30px 36px 26px;
 
     background-color: #FFFFFF;
@@ -7196,7 +7109,7 @@ html {
     line-height: 16.5px;
 }
 
-/* Pilha do Figma: título, campos, aceite, botão e link com 16px entre eles */
+/* título, campos, aceite, botão e link */
 .pagina-cadastro-empresa .formulario-cadastro-empresa form {
     margin-top: 16px;
 
@@ -7280,7 +7193,7 @@ html {
     cursor: wait;
 }
 
-/* Aceite dos termos (no Figma fica recuado 64px) */
+/* Aceite dos termos */
 .pagina-cadastro-empresa .termos-empresa {
     position: relative;
     height: 40px;
@@ -7457,7 +7370,7 @@ html {
 
     /* texto de exemplo menor para caber inteiro na tela estreita */
     .pagina-cadastro-empresa .campo-empresa input::placeholder {
-        font-size: 12px;           /* mesmo tamanho do Figma */
+        font-size: 12px;        
     }
 
     .pagina-cadastro-empresa .campo-empresa label {
@@ -7486,11 +7399,7 @@ html {
 }
 
 /* =====================================================
-   PÁGINAS DE LOGIN (usuário e empresa, conforme Figma)
-   As duas usam .pagina-login no <body>; a de empresa
-   tem também .login-empresa para as poucas diferenças.
-   Medidas: Figma, frames "Login usuário" e "Login Empresa".
-   Posições "top" já descontam os 79px do cabeçalho.
+   PÁGINAS DE LOGIN
    ===================================================== */
 
 .pagina-login main {
@@ -7500,7 +7409,7 @@ html {
     height: 741px;
 
     background-color: #032342;
-    overflow: hidden;           /* no Figma o robô da empresa passa por baixo do rodapé */
+    overflow: hidden;           
 }
 
 .pagina-login .hero-entrar {
@@ -7546,12 +7455,12 @@ html {
     letter-spacing: -0.24px;
 }
 
-/* Texto da empresa tem 4 linhas: sobe para ficar centralizado como no Figma */
+/* Texto da empresa */
 .pagina-login.login-empresa .hero-login-texto {
     top: 219px;
 }
 
-/* Robô: no Figma a imagem é espelhada e esticada para caber na caixa */
+/* Robô */
 .pagina-login .robo-login {
     position: absolute;
     top: 333px;
@@ -7658,7 +7567,7 @@ html {
     width: 100%;
     height: 100%;
     margin: 0;
-    padding: 0 12px 0 52px;     /* texto começa em 53px, como no Figma */
+    padding: 0 12px 0 52px;     
 
     background-color: transparent;
     color: #032342;
@@ -7696,8 +7605,7 @@ html {
 .pagina-login .icone-email-login   { top: 12px; left: 10px; width: 24px; height: 18px; }
 .pagina-login .icone-cadeado-login { top: 7px;  left: 9px;  width: 27px; height: 27px; }
 
-/* Botão do olho (no Figma ele aparece entre os campos;
-   aqui fica dentro do campo de senha, onde a pessoa espera) */
+/* Botão do olho */
 .pagina-login .btn-olho {
     position: absolute;
     top: 50%;
@@ -8032,10 +7940,7 @@ html {
 }
 
 /* =====================================================
-   PÁGINA PERFIL DO USUÁRIO (versão final, conforme Figma)
-   Tudo começa com .pagina-perfil (classe no <body>).
-   Medidas: Figma, frame "Perfil usuário" (1280px).
-   Posições "top" já descontam os 79px do cabeçalho.
+   PÁGINA PERFIL DO USUÁRIO
    ===================================================== */
 
 .pagina-perfil main {
@@ -8055,7 +7960,6 @@ html {
     width: 100%;
     height: 605px;
 
-    /* imagem do Figma (azul-claro com brilho); os 79px de cima ficam atrás do cabeçalho */
     background: url("../img/fotos/perfil/fundo-perfil-topo.webp") no-repeat 0 -79px / 100% 682px;
     border-bottom: 4px solid #FFCC00;
 }
@@ -8193,7 +8097,7 @@ html {
     width: 100%;
     height: 1050px;
 
-    /* degradê em losango do Figma (azul nas bordas, branco no centro) */
+    /* degradê em losango */
     background: url("../img/fotos/perfil/fundo-perfil-candidaturas.webp") no-repeat 0 -2px / 100% 1131px, #FFFFFF;
     overflow: hidden;
 }
@@ -8520,9 +8424,7 @@ html {
 }
 
 /* =====================================================
-   PORTAL DE VAGAS (logado) — frame "vagas totais" do Figma
-   Tudo começa com .pagina-portal (classe no <body>).
-   Posições "top" já descontam os 79px do cabeçalho.
+   PORTAL DE VAGAS
    ===================================================== */
 
 .pagina-portal main {
@@ -8614,7 +8516,7 @@ html {
 .pagina-portal .campo-cargo > img  { top: 23px; left: 39px; width: 35px; height: 35px; }
 .pagina-portal .campo-cidade > img { top: 19px; left: 41px; width: 34px; height: 45px; }
 
-/* Select com a seta do Figma (girada para baixo) */
+/* Select com a seta */
 .pagina-portal .campo-area select {
     padding: 0 60px 0 35px;
 
@@ -8738,7 +8640,6 @@ html {
     row-gap: 51px;
 }
 
-/* Última linha no Figma fica 36px mais abaixo */
 .pagina-portal .cards-vagas-portal .card-vaga-portal:nth-child(n+10) {
     margin-top: 36px;
 }
@@ -8789,7 +8690,7 @@ html {
 .pagina-portal .icone-figma      { width: 48px; height: 72px; top: 87px; }
 
 .pagina-portal .card-vaga-portal h3 {
-    margin: 148px 8px 0;        /* as quebras de linha seguem o Figma (<br> no HTML) */
+    margin: 148px 8px 0;        
 
     color: #000000;
     font-size: 24px;
@@ -8882,7 +8783,7 @@ html {
     display: none;
 }
 
-/* ----- Pop-up de detalhes da vaga (Figma: "Detalhes da vaga") ----- */
+/* ----- Pop-up de detalhes da vaga ----- */
 
 .modal-vaga {
     position: fixed;
@@ -9550,12 +9451,7 @@ body.sem-rolagem {
 
 
 /* =====================================================
-   CURRÍCULO (logado) — frames "Currículo ..." do Figma
-   Tudo começa com .pagina-curriculo (classe no <body>).
-   Aqui o layout é em fluxo (grid/flex), e não absoluto,
-   porque o tamanho do formulário muda a cada etapa e
-   com os botões "Adicionar outro curso/idioma".
-   As medidas seguem o Figma (largura de 1280px).
+   CURRÍCULO (logado)
    ===================================================== */
 
 .pagina-curriculo main {
@@ -9734,7 +9630,7 @@ body.sem-rolagem {
     color: #032342;
 }
 
-/* ----- Campos (2 colunas de 324px, como no Figma) ----- */
+/* ----- Campos ----- */
 
 .pagina-curriculo .campos-etapa,
 .pagina-curriculo .grupo-repetivel {
@@ -9777,7 +9673,7 @@ body.sem-rolagem {
 .pagina-curriculo .obrigatorio {
     margin-left: 2px;
     vertical-align: super;
-    line-height: 0;            /* o asterisco não aumenta a altura da linha */
+    line-height: 0;            
     font-size: 12px;
     color: #E0242B;
 }
@@ -10100,7 +9996,7 @@ body.sem-rolagem {
     justify-content: space-between;
 }
 
-/* etapas 5, 6 e 7: botões mais afastados do cartão (como no Figma) */
+/* etapas 5, 6 e 7: botões mais afastados do cartão */
 .pagina-curriculo .form-curriculo[data-etapa-atual="5"] .navegacao-cv,
 .pagina-curriculo .form-curriculo[data-etapa-atual="6"] .navegacao-cv,
 .pagina-curriculo .form-curriculo[data-etapa-atual="7"] .navegacao-cv {
@@ -10666,7 +10562,7 @@ body.sem-rolagem {
         margin: 0;
         padding: 0;
         background: #FFFFFF;
-        zoom: 1 !important;          /* ignora o zoom de tablet (--escala) */
+        zoom: 1 !important;         
     }
 
     .pagina-curriculo .curriculo-pronto {
@@ -10787,10 +10683,6 @@ body.sem-rolagem {
 
 /* =====================================================
    TERMOS DE USO E POLÍTICA DE PRIVACIDADE
-   frame "Politica de Privacidade" do Figma (1280 x 6410)
-   Tudo começa com .pagina-politica (classe no <body>).
-   Página de texto longo: layout em fluxo, com as medidas
-   do Figma (margens de 80px, cartões de 1120px).
    ===================================================== */
 
 .pagina-politica main {
@@ -10815,7 +10707,7 @@ body.sem-rolagem {
     font-size: 13px;
     font-weight: 600;
     line-height: 22px;
-    white-space: pre;      /* mantém os espaços em volta da barra, como no Figma */
+    white-space: pre;      
     color: #FFC629;
 }
 
@@ -11050,14 +10942,9 @@ body.sem-rolagem {
 
 
 /* =====================================================
-   CABEÇALHO INTERNO (área logada) + MENU DA CONTA
-   Usa as regras de "header:not(:has(.acoes))" acima para
-   o menu; aqui entram só o avatar com o menu da conta e
-   os ajustes da área logada.
+   CABEÇALHO INTERNO 
    ===================================================== */
 
-/* Página atual sem traço amarelo (como no Figma da área logada).
-   O aria-current continua no HTML para leitores de tela. */
 header.cabecalho-interno nav a[aria-current="page"]::after {
     display: none;
 }
@@ -11248,8 +11135,6 @@ header {
     animation: pagina-entrando 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
 }
 
-/* o padrão do navegador soma as duas imagens (plus-lighter) e "clareia"
-   o meio da transição; com mistura normal não há esse clarão */
 ::view-transition-old(root),
 ::view-transition-new(root) {
     mix-blend-mode: normal;
@@ -11273,11 +11158,7 @@ header {
 
 
 /* =====================================================
-   PERFIL — ajustes da etapa 4 (dados reais)
-   A lista de candidaturas agora cresce conforme a pessoa
-   se candidata, então as seções passam a ficar em fluxo
-   (uma embaixo da outra) em vez de alturas fixas.
-   As medidas internas continuam as do Figma.
+   PERFIL
    ===================================================== */
 
 .pagina-perfil main {
@@ -11393,7 +11274,7 @@ header {
     display: none;
 }
 
-/* Robôs do Figma presos aos 2 primeiros cards */
+/* Robôs presos aos 2 primeiros cards */
 .pagina-perfil .card-candidatura-perfil:nth-child(1)::after,
 .pagina-perfil .card-candidatura-perfil:nth-child(2)::after {
     content: "";
@@ -11814,7 +11695,7 @@ header {
     white-space: nowrap;
 }
 
-/* --- Portal de vagas e Vagas (públicas): pílula grande do Figma --- */
+/* --- Portal de vagas e Vagas (públicas) --- */
 
 .pagina-portal .campo-area .lp-botao,
 .pagina-vagas #pesquisar-vagas .select .lp-botao {
@@ -11868,7 +11749,7 @@ header {
 
 
 /* =====================================================
-   CURRÍCULO — etapa 1 estreita com prévia (Figma 688:5427)
+   CURRÍCULO
    ===================================================== */
 
 .pagina-curriculo .etapa-com-previa {
@@ -12237,11 +12118,7 @@ header {
 
 
 /* =====================================================
-   CURSOS — 9 cards (etapa 6)
-   Com 9 cursos a grade ganha uma 3ª linha; por isso a
-   lista e o banner passam a ficar em fluxo e a página
-   cresce sozinha. O topo (título e filtros) continua
-   nas posições do Figma.
+   CURSOS — 9 cards 
    ===================================================== */
 
 .pagina-cursos main {
@@ -12262,7 +12139,7 @@ header {
     margin: 71px 0 0 calc(var(--inicio) + 200px);
 }
 
-/* Prévia do curso (Figma 655:1707): linha de duração e observação */
+/* Prévia do curso */
 .modal-aviso-detalhe {
     margin: 0;
 
@@ -12344,9 +12221,7 @@ header.cabecalho-interno nav a:nth-child(5) {
     left: calc(var(--inicio) + 1182px);
 }
 
-/* --- Vagas (pública): texto do topo mais para baixo e na linha da logo ---
-   Desce 55px (bloco centralizado na altura do banner) e começa em 62px,
-   a mesma borda esquerda da logo. Só no computador/tablet. */
+/* --- Vagas (pública) --- */
 @media (min-width: 768px) {
     .pagina-vagas .hero-vagas h1 {
         top: 79px;
@@ -12493,7 +12368,7 @@ header.cabecalho-interno nav a:nth-child(5) {
         right: auto;
     }
 
-    /* o robô "espia" por trás do cartão: anda junto com ele (+18px, como no Figma) */
+    /* o robô "espia" por trás do cartão: anda junto com ele */
     .pagina-contato .robo-contato {
         left: calc(max(0px, 50% - 640px) + 497px);
     }
