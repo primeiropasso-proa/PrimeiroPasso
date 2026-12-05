@@ -85,7 +85,7 @@ Projeto front-end desenvolvido no curso **PROA**, a partir de um protótipo cria
 | Nome | Função |
 |---|---|
 | Laís Costa Ribeiro | P.O |
-| Gustavo Gomes Cerezani | Tech lead e Desenvolvedor CSS e Java Script |
+| Gustavo Gomes Cerezani | Tech lead e Desenvolvedor CSS e JavaScript |
 | Francisco Victor Pereira Lopes | Scrum Master |
 | Stefany de Souza Silva | Scrum Master |
 | Leticia Felix de Oliveira | Desenvolvedora HTML |
